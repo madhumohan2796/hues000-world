@@ -2,7 +2,7 @@
 <div class="sec-head"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2><p class="lede">{{ section.settings.lede }}</p></div>
 <div class="world-grid"><a href="#atlas" data-w="0" class="world open" style="--wc:#9e2b1f">
 <div class="world-sym">♈&#xFE0E;</div><div class="world-deg">0°</div><h3>Aries</h3><p>Red-rock wilderness at the first light. Horses, thresholds, the forge.</p><span class="world-state">Open · enter the map</span></a><a href="#atlas" data-w="1" class="world open" style="--wc:#5d7a3a">
-<div class="world-sym">♉&#xFE0E;</div><div class="world-deg">30°</div><h3>Taurus</h3><p>Green hills, gardens and slow abundance.</p><span class="world-state">Open · enter the map</span></a><a href="#atlas" data-w="2" class="world" style="--wc:#c9a43a">
+<div class="world-sym">♉&#xFE0E;</div><div class="world-deg">30°</div><h3>Taurus</h3><p>Gardens, honey, orchards and slow evenings.</p><span class="world-state">Open · enter the map</span></a><a href="#atlas" data-w="2" class="world" style="--wc:#c9a43a">
 <div class="world-sym">♊&#xFE0E;</div><div class="world-deg">60°</div><h3>Gemini</h3><p>Twin cities of messengers and crossroads.</p><span class="world-state">Under cloud</span></a><a href="#atlas" data-w="3" class="world" style="--wc:#8fa8c8">
 <div class="world-sym">♋&#xFE0E;</div><div class="world-deg">90°</div><h3>Cancer</h3><p>Moonlit shores and the houses of the tide.</p><span class="world-state">Under cloud</span></a><a href="#atlas" data-w="4" class="world" style="--wc:#d98a2b">
 <div class="world-sym">♌&#xFE0E;</div><div class="world-deg">120°</div><h3>Leo</h3><p>Golden courts under a royal sun.</p><span class="world-state">Under cloud</span></a><a href="#atlas" data-w="5" class="world" style="--wc:#7f9a7a">
@@ -17,6 +17,6 @@
 <script>document.querySelectorAll('.world[data-w]').forEach(a=>a.addEventListener('click',()=>{if(window.hueGo)window.hueGo(+a.dataset.w)}));</script>
 {% schema %}{"name":"Twelve worlds","settings":[
 {"type":"text","id":"eyebrow","label":"Eyebrow","default":"The twelve worlds"},
-{"type":"text","id":"heading","label":"Heading","default":"Every sign is a world. Every degree, a place."},
-{"type":"textarea","id":"lede","label":"Intro","default":"Each of the twelve signs is a world with thirty places in it, 360 in all. When a planet travels to a place, a story is told there and we make its objects by hand. Aries and Taurus are open now. The others wait under cloud."}],
+{"type":"text","id":"heading","label":"Heading","default":"Every sign is a world. Every degree is a place."},
+{"type":"textarea","id":"lede","label":"Intro","default":"Aries is horses and wild open land. Taurus is gardens, honey and slow evenings. Every sign has 30 places in it, one for each degree, so there are 360 places to find. We open them one at a time, as the planets get there. Aries and Taurus are open now. The rest are still under cloud."}],
 "presets":[{"name":"Twelve worlds"}]}{% endschema %}

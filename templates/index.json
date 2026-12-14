@@ -2,34 +2,68 @@
  "sections": {
   "hero": {
    "type": "hero",
-   "settings": {}
+   "settings": {
+    "eyebrow": "An astrology world you can walk into",
+    "tagline": "Step inside the sky.",
+    "sub": "Astrology has always been charts and horoscopes. I wanted to know what it would feel like to actually walk around in it. So every sign is a world here, the planets are the characters, and the candles, perfumes and journals are made by hand for the places you find.",
+    "cta1": "Shop the objects",
+    "cta2": "Step inside",
+    "cat1": "Candles",
+    "cat1_q": "candle",
+    "cat2": "Perfume",
+    "cat2_q": "perfume",
+    "cat3": "Skincare",
+    "cat3_q": "skincare",
+    "cat4": "Journals",
+    "cat4_q": "journal"
+   }
   },
   "worlds": {
    "type": "worlds",
-   "settings": {}
+   "settings": {
+    "eyebrow": "The twelve worlds",
+    "heading": "Every sign is a world. Every degree is a place.",
+    "lede": "Aries is horses and wild open land. Taurus is gardens, honey and slow evenings. Every sign has 30 places in it, one for each degree, so there are 360 places to find. We open them one at a time, as the planets get there. Aries and Taurus are open now. The rest are still under cloud."
+   }
   },
   "aries": {
    "type": "aries-map",
-   "settings": {}
+   "settings": {
+    "eyebrow": "The atlas",
+    "heading": "Go exploring",
+    "lede": "Pick a world, then tap a place. If it is open, you will find its story and whatever we have made there. If it is still under cloud, nobody has been there yet. Not even us."
+   }
   },
   "story": {
    "type": "story",
-   "settings": {}
+   "settings": {
+    "eyebrow": "The latest story · Aries 25° · Mars and Saturn",
+    "heading": "The Ford of Burdens",
+    "body": "<p>Mars, the fierce young lord of Aries, races toward the Great Forge before the season of fire ends. At the only crossing over a dark river he finds an old traveller who will not move: Saturn, cradling a red clay vessel he has carried for a lifetime.</p><p>The river lets no one cross empty-handed, and no one cross carrying too much. Inside the vessel is the last ember of the Forge.</p><p><em>Action without patience burns out. Patience without action never arrives.</em></p>",
+    "cta": "Find the Ford on the map"
+   }
   },
   "featured": {
    "type": "featured-collection",
-   "settings": {}
+   "settings": {
+    "eyebrow": "The objects",
+    "heading": "Bring a little of each world home"
+   }
   },
   "series": {
    "type": "micro-series",
-   "settings": {},
+   "settings": {
+    "eyebrow": "The stories",
+    "heading": "What happens when a planet arrives",
+    "lede": "Little animated episodes that follow where the planets really are in the sky. Mars, Saturn, Venus and the Moon are the characters, and every place they visit changes them a little. A new episode comes out when the sky moves."
+   },
    "blocks": {
     "ep1": {
      "type": "episode",
      "settings": {
       "number": "1",
       "title": "The Dawn Gate",
-      "coord": "Aries \u00b7 1\u00b0 \u00b7 Mars \u00b7 Saturn",
+      "coord": "Aries · 1° · Mars · Saturn",
       "status": "Coming soon",
       "synopsis": "<p>The gate of beginnings will not open, and the sun cannot rise, until the oldest traveller in the worlds takes his first step.</p>"
      }
@@ -39,7 +73,7 @@
      "settings": {
       "number": "2",
       "title": "The Ford of Burdens",
-      "coord": "Aries \u00b7 25\u00b0 \u00b7 Mars \u00b7 Saturn",
+      "coord": "Aries · 25° · Mars · Saturn",
       "status": "Coming soon",
       "synopsis": "<p>Mars races to the Great Forge. Saturn will not move from the riverbank. Between them, a clay vessel holding the last ember.</p>"
      }
@@ -49,7 +83,7 @@
      "settings": {
       "number": "3",
       "title": "The Glade of the Seeking Deer",
-      "coord": "Taurus \u00b7 26\u00b0 \u00b7 Venus \u00b7 Saturn from Pisces",
+      "coord": "Taurus · 26° · Venus · Saturn from Pisces",
       "status": "Coming soon",
       "synopsis": "<p>Seven nights before the full moon, a grey light from across the sea keeps closing Venus's moon-flowers. Only the true ones stay open.</p>"
      }
