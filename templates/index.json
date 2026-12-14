@@ -1,0 +1,73 @@
+{
+ "sections": {
+  "hero": {
+   "type": "hero",
+   "settings": {}
+  },
+  "worlds": {
+   "type": "worlds",
+   "settings": {}
+  },
+  "aries": {
+   "type": "aries-map",
+   "settings": {}
+  },
+  "story": {
+   "type": "story",
+   "settings": {}
+  },
+  "featured": {
+   "type": "featured-collection",
+   "settings": {}
+  },
+  "series": {
+   "type": "micro-series",
+   "settings": {},
+   "blocks": {
+    "ep1": {
+     "type": "episode",
+     "settings": {
+      "number": "1",
+      "title": "The Dawn Gate",
+      "coord": "Aries \u00b7 1\u00b0 \u00b7 Mars \u00b7 Saturn",
+      "status": "Coming soon",
+      "synopsis": "<p>The gate of beginnings will not open, and the sun cannot rise, until the oldest traveller in the worlds takes his first step.</p>"
+     }
+    },
+    "ep2": {
+     "type": "episode",
+     "settings": {
+      "number": "2",
+      "title": "The Ford of Burdens",
+      "coord": "Aries \u00b7 25\u00b0 \u00b7 Mars \u00b7 Saturn",
+      "status": "Coming soon",
+      "synopsis": "<p>Mars races to the Great Forge. Saturn will not move from the riverbank. Between them, a clay vessel holding the last ember.</p>"
+     }
+    },
+    "ep3": {
+     "type": "episode",
+     "settings": {
+      "number": "3",
+      "title": "The Glade of the Seeking Deer",
+      "coord": "Taurus \u00b7 26\u00b0 \u00b7 Venus \u00b7 Saturn from Pisces",
+      "status": "Coming soon",
+      "synopsis": "<p>Seven nights before the full moon, a grey light from across the sea keeps closing Venus's moon-flowers. Only the true ones stay open.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "ep1",
+    "ep2",
+    "ep3"
+   ]
+  }
+ },
+ "order": [
+  "hero",
+  "worlds",
+  "aries",
+  "series",
+  "story",
+  "featured"
+ ]
+}

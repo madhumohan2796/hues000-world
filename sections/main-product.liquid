@@ -1,0 +1,15 @@
+<section class="pdp">
+<div class="pdp-media">{% for image in product.images limit: 6 %}<img src="{{ image | image_url: width: 1100 }}" alt="{{ image.alt | escape }}" width="1100" height="{{ 1100 | divided_by: image.aspect_ratio | round }}" {% unless forloop.first %}loading="lazy"{% endunless %}>{% else %}<div class="ph tall"></div>{% endfor %}</div>
+<div class="pdp-info">
+<p class="eyebrow">{% assign placetag = '' %}{% for t in product.tags %}{% if t contains 'aries-' %}{% assign placetag = t %}{% endif %}{% endfor %}{% if placetag != '' %}♈︎ Aries · {{ placetag | remove: 'aries-' }}°{% else %}{{ product.vendor }}{% endif %}</p>
+<h1>{{ product.title }}</h1>
+<p class="pdp-price">{{ product.selected_or_first_available_variant.price | money }}</p>
+{% form 'product', product %}
+{% unless product.has_only_default_variant %}<label class="lbl" for="v">Choose</label><select id="v" name="id">{% for v in product.variants %}<option value="{{ v.id }}" {% if v == product.selected_or_first_available_variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title }} · {{ v.price | money }}</option>{% endfor %}</select>{% else %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{% endunless %}
+<div class="qty"><label class="lbl" for="q">Quantity</label><input id="q" type="number" name="quantity" value="1" min="1"></div>
+<button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to cart{% else %}Sold out{% endif %}</button>
+{% endform %}
+<div class="rte">{{ product.description }}</div>
+</div>
+</section>
+{% schema %}{"name":"Product"}{% endschema %}

@@ -1,0 +1,5 @@
+<a class="pcard" href="{{ product.url }}">
+<div class="pcard-img">{% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy" width="700" height="{{ 700 | divided_by: product.featured_image.aspect_ratio | round }}">{% else %}<div class="ph"></div>{% endif %}</div>
+<div class="pcard-t">{{ product.title }}</div>
+<div class="pcard-p">{{ product.price | money }}</div>
+</a>

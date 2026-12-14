@@ -1,0 +1,3 @@
+<section class="coll"><div class="sec-head"><h1>Collections</h1></div>
+<div class="pgrid">{% for c in collections %}<a class="pcard" href="{{ c.url }}"><div class="pcard-img">{% if c.featured_image %}<img src="{{ c.featured_image | image_url: width: 700 }}" alt="" loading="lazy">{% else %}<div class="ph"></div>{% endif %}</div><div class="pcard-t">{{ c.title }}</div></a>{% endfor %}</div></section>
+{% schema %}{"name":"Collections list"}{% endschema %}

@@ -1,0 +1,5 @@
+<section class="coll"><div class="sec-head"><h1>Search</h1>
+<form action="{{ routes.search_url }}" method="get" class="sform"><input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search the worlds" aria-label="Search"><button class="btn" type="submit">Search</button></form></div>
+{% if search.performed %}<div class="pgrid">{% for item in search.results %}{% if item.object_type == 'product' %}{% render 'product-card', product: item %}{% else %}<a class="pcard" href="{{ item.url }}"><div class="pcard-t">{{ item.title }}</div></a>{% endif %}{% else %}<p class="muted">Nothing found for “{{ search.terms }}”.</p>{% endfor %}</div>{% endif %}
+</section>
+{% schema %}{"name":"Search"}{% endschema %}

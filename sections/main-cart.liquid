@@ -1,0 +1,14 @@
+<section class="cartp">
+<div class="sec-head"><h1>Your cart</h1></div>
+{% if cart.item_count > 0 %}
+<form action="{{ routes.cart_url }}" method="post">
+<div class="cart-lines">{% for item in cart.items %}
+<div class="cl">{% if item.image %}<img src="{{ item.image | image_url: width: 160 }}" alt="" width="80" height="80">{% endif %}
+<div class="cl-t"><a href="{{ item.url }}">{{ item.product.title }}</a>{% unless item.product.has_only_default_variant %}<small>{{ item.variant.title }}</small>{% endunless %}</div>
+<input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+<div class="cl-p">{{ item.final_line_price | money }}</div></div>{% endfor %}</div>
+<div class="cart-foot"><p>Subtotal <b>{{ cart.total_price | money }}</b></p><button class="btn ghost" type="submit" name="update">Update</button><button class="btn" type="submit" name="checkout">Checkout</button></div>
+</form>
+{% else %}<p class="muted center">Your cart is empty. <a href="{{ routes.all_products_collection_url }}">Explore the objects</a>.</p>{% endif %}
+</section>
+{% schema %}{"name":"Cart"}{% endschema %}

@@ -1,0 +1,8 @@
+<section class="coll">
+<div class="sec-head"><p class="eyebrow">Collection</p><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<div class="lede">{{ collection.description }}</div>{% endif %}</div>
+{% paginate collection.products by 24 %}
+<div class="pgrid">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<p class="muted">No objects here yet.</p>{% endfor %}</div>
+{% if paginate.pages > 1 %}<div class="pag">{{ paginate | default_pagination }}</div>{% endif %}
+{% endpaginate %}
+</section>
+{% schema %}{"name":"Collection"}{% endschema %}

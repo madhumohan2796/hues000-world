@@ -1,0 +1,11 @@
+{%- assign col = section.settings.collection | default: collections.all -%}
+<section class="feat">
+<div class="sec-head"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div>
+<div class="pgrid">{% for product in col.products limit: section.settings.limit %}{% render 'product-card', product: product %}{% else %}<p class="muted">Add products to see them here.</p>{% endfor %}</div>
+</section>
+{% schema %}{"name":"Featured objects","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The objects"},
+{"type":"text","id":"heading","label":"Heading","default":"Made by hand, made for a moment"},
+{"type":"collection","id":"collection","label":"Collection"},
+{"type":"range","id":"limit","label":"Products","min":3,"max":12,"step":1,"default":8}],
+"presets":[{"name":"Featured objects"}]}{% endschema %}

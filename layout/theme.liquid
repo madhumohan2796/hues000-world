@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body style="--world:#9e2b1f">
+<a class="skip" href="#main">Skip to content</a>
+{% section 'header' %}
+<main id="main">{{ content_for_layout }}</main>
+{% section 'footer' %}
+<script>
+window.HUE_COLORS=["#9e2b1f", "#5d7a3a", "#c9a43a", "#7f9cc4", "#d98a2b", "#7f9a7a", "#c48aa8", "#6a2a4a", "#7a5aa8", "#5a6478", "#2f8a9a", "#3a6aa8"];
+window.hueSetWorld=function(w){document.body.style.setProperty('--world',window.HUE_COLORS[w%12]);};
+</script>
+</body>
+</html>

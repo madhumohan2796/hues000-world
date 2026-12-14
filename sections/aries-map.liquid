@@ -1,0 +1,109 @@
+<section class="amap" id="atlas"><span id="aries"></span>
+<div class="sec-head"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2><p class="lede">{{ section.settings.lede }}</p></div>
+<div class="atlas-nav" role="tablist" aria-label="The twelve worlds">
+<button type="button" class="atlas-arrow" data-dir="-1" aria-label="Previous world">‹</button>
+<div class="atlas-tabs">{%- assign signs = "♈︎|♉︎|♊︎|♋︎|♌︎|♍︎|♎︎|♏︎|♐︎|♑︎|♒︎|♓︎" | split: "|" -%}{%- assign names = "Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces" | split: "|" -%}
+{%- for n in names -%}<button type="button" role="tab" class="atlas-tab{% if forloop.first %} on{% endif %}" data-w="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" title="{{ n }}"><span class="sym">{{ signs[forloop.index0] }}</span><span class="nm">{{ n }}</span></button>{%- endfor -%}</div>
+<button type="button" class="atlas-arrow" data-dir="1" aria-label="Next world">›</button>
+</div>
+{%- for n in names -%}{%- assign wi = forloop.index0 -%}
+{%- if wi < 2 -%}
+<div class="atlas-slide{% if wi == 0 %} on{% endif %}" data-w="{{ wi }}">
+<div class="amap-wrap">
+<div class="amap-map"><svg id="mapSvg{{ wi }}" viewBox="0 0 1400 900" role="img" aria-label="Map of the {{ n }} world"></svg></div>
+<aside class="amap-panel" id="mapPanel{{ wi }}" aria-live="polite"></aside>
+</div>
+<div class="amap-shop"><a class="btn" href="{% if wi == 0 %}{{ section.settings.collection.url | default: routes.all_products_collection_url }}{% else %}{{ section.settings.collection_taurus.url | default: routes.all_products_collection_url }}{% endif %}">Shop the {{ n }} objects</a></div>
+</div>
+{%- else -%}
+<div class="atlas-slide" data-w="{{ wi }}">
+<div class="world-fog"><svg viewBox="0 0 1400 700" aria-hidden="true"><defs><filter id="wf{{ wi }}"><feGaussianBlur stdDeviation="40"/></filter></defs><rect width="1400" height="700" fill="#d9c9a6"/><g filter="url(#wf{{ wi }})" opacity=".8"><circle cx="300" cy="250" r="220" fill="#efe2c6"/><circle cx="800" cy="420" r="260" fill="#c8b48a"/><circle cx="1150" cy="220" r="200" fill="#efe2c6"/><circle cx="560" cy="560" r="180" fill="#bfa97c"/></g></svg>
+<div class="world-fog-in"><div class="fog-sym">{{ signs[wi] }}</div><h3>{{ n }}</h3><p>This world is still covered in cloud. It opens when its first story is told.</p></div></div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+</section>
+<script>
+(function(){
+const CUR='{{ cart.currency.symbol | default: "$" }}';
+const SHOWALL={{ section.settings.reveal_all | json }};
+const parse=v=>new Set(String(v||'').split(',').map(x=>parseInt(x,10)-1).filter(x=>x>=0));
+const WORLDS=[
+{name:'Aries',tag:'aries-',col:'{{ section.settings.collection.handle | default: "all" }}',rev:parse('{{ section.settings.revealed }}'),start:0,title:'ARIES',sub:'The First World · 0° to 30°',P:[["The Dawn Gate", "A stone arch on a red ridge where the first light of the year breaks, at 0° 0′ 0″, the origin of the whole map.", "Anyone about to start something."], ["Stables of the Twins", "Long timber stables of the healer twins, full of horses that never tire.", "Help that arrives fast."], ["Foal Meadow", "A soft green meadow where newborn foals learn to stand.", "Learning something new."], ["The Healers' Spring", "A warm spring in a sandstone basin. The twins mend any wound by sunrise.", "A wound that refuses to heal fast."], ["The First Trail", "The first marked path into the wild, lined with stone cairns.", "Choosing a direction."], ["Wind Plains", "Golden grassland where the wind never stops.", "Restlessness."], ["The Racing Flats", "A white salt flat where young riders test their speed.", "Proving yourself."], ["The Herb Terraces", "Terraces of sage, tulsi and healing herbs.", "Teachers and students."], ["Hoofprint Canyon", "A red canyon carved with the names of every rider who passed.", "Legacy and ancestors."], ["The Bridle Bridge", "A rope-and-iron bridge where only those who slow down cross safely.", "Control against speed."], ["Lookout of First Light", "The Sun's throne: the Sun is brightest of all at 10° Aries.", "Being seen at your best."], ["The Wild Herd's Pass", "A pass where the wild herd thunders through.", "Freedom against belonging."], ["Twin Rivers", "Two rivers from one spring that never meet.", "Parallel paths."], ["The Last Stable", "Riders leave their horses here; beyond, everyone walks.", "Leaving what carried you."], ["The Red Clay Valley", "Where potters dig the clay for every vessel in Aries.", "Being shaped."], ["The Womb Caves", "Warm caves where new life is carried and born.", "Carrying something not yet born."], ["The Bearer's Road", "A road where no one walks empty-handed.", "Responsibility."], ["The Cairn Fields", "A stone cairn for each person someone has lost.", "Grief and remembering."], ["The Hall of Vows", "Promises carved in stone. A broken vow cracks the wall.", "Promises kept and broken."], ["The Deepest Hollow", "Saturn is weakest of all at 20° Aries, on the edge of this place.", "Rock bottom."], ["The Silent Orchard", "Pomegranates that ripen only for those who wait.", "Patience."], ["The Gate of Restraint", "An iron gate that opens only for those who stand still.", "Restraint."], ["The Kiln of Seasons", "A kiln fired once a season. Nobody can hurry it.", "Slow transformation."], ["The Weighing Stones", "Where travellers weigh what they carry against what they need.", "What is worth keeping."], ["The Ford of Burdens", "The only crossing over a dark river. No one crosses empty-handed; no one crosses carrying too much.", "Carrying and letting go. Mars, Saturn and the last ember."], ["The Last Threshold", "The last door of Yama's land. Beyond, the air smells of smoke.", "The step before change."], ["The Ember Fields", "Grass that glows with embers but never burns away.", "Purification."], ["Razor Ridge", "A knife-edged ridge where only truth-tellers keep their balance.", "Hard truths."], ["The Great Forge", "Agni's forge, whose fire went out long ago.", "Rekindling what was lost."], ["The Outpost at the World's Edge", "A watchtower looking out toward the green hills of Taurus.", "Leaving for the next world."]],
+ regions:[{n:'Horse country · Ashwini',c:'#7d8f3c',h:'#c9c27a',deco:'grass'},{n:'Land of thresholds · Bharani',c:'#9e2b1f',h:'#d99a74',deco:'mtn'},{n:'Fire lands · Krittika',c:'#2b1a14',h:'#e0703a',deco:'ember'}],
+ REG:i=>i<13?0:i==13?0.5:i<26?1:i==26?1.5:2,
+ route:[[95,150],[230,110],[360,170],[300,290],[160,360],[200,480],[350,470],[470,380],[600,330],[700,420],[620,520],[690,640],[840,620],[920,500],[1040,470],[1100,590],[1030,720],[1150,800],[1260,720],[1240,590],[1290,470],[1300,370]],
+ titles:[[150,640,'HORSE COUNTRY','#55602a'],[760,270,'LAND OF THRESHOLDS','#7d2318'],[1130,860,'FIRE LANDS','#2b1a14']],
+ extra:(pts,S)=>{const f=pts[24];const rv=`M${f[0]-260} 900 C ${f[0]-170} ${f[1]+160}, ${f[0]-40} ${f[1]+80}, ${f[0]} ${f[1]} S ${f[0]+60} ${f[1]-200}, ${f[0]+30} 0`;S.push(`<path d="${rv}" fill="none" stroke="#2c3e5a" stroke-width="16" stroke-linecap="round" opacity=".85"/><path d="${rv}" fill="none" stroke="#6f8fb3" stroke-width="5" stroke-dasharray="10 14" opacity=".7"/>`);const t=pts[12];[-14,14].forEach(o=>S.push(`<path d="M${t[0]-150} ${t[1]+o-60} Q ${t[0]} ${t[1]+o+40} ${t[0]+170} ${t[1]+o-30}" fill="none" stroke="#5f84a8" stroke-width="4" opacity=".7"/>`));S.push('<text x="1385" y="300" text-anchor="end" class="cs" fill="#4f6b3a">to Taurus →</text>')}},
+{name:'Taurus',tag:'taurus-',col:'{{ section.settings.collection_taurus.handle | default: "all" }}',rev:parse('{{ section.settings.revealed_taurus }}'),start:30,title:'TAURUS',sub:'The Second World · 30° to 60°',P:[["The Hearth Gate", "Where the fire of Aries crosses into Taurus and becomes a hearth, tended day and night.", "Settling down after a long journey."], ["The Ember Ovens", "Bakers' ovens lit from the last embers of Aries. Bread and sweet biscuits at dawn.", "Nourishment, and feeding others."], ["The Honey Terraces", "Beehives on warm stone terraces, honey dripping slowly from the comb.", "Sweetness that takes patience."], ["The Moon's Cradle", "A still pool that holds the Moon all night. The Moon is brightest of all at 3° Taurus.", "Feeling safe."], ["Granary Hill", "Round stone granaries, full for every season to come.", "Security and saving."], ["The Harvest Fair", "A joyful fair at harvest time, with music, caramel and trade.", "Celebration and community."], ["The Spice Kitchens", "Cooks grinding spices and passing down recipes no one writes down.", "Family recipes."], ["The Warm Cellars", "Chocolate, cheeses and wine resting in the dark and growing richer.", "What improves with time."], ["The Milling Stream", "A water wheel grinding flour day and night.", "Comforting routines."], ["The Lantern Bridge", "Paper lanterns where the hearth country ends and the land of plenty begins.", "Leaving comfort to find beauty."], ["The Red Cart Road", "The road of Rohini's red chariot, lined with flowering trees.", "Ambition dressed in beauty."], ["The Mango Groves", "Mango trees so heavy with fruit the branches touch the ground.", "Abundance, and enjoying it."], ["The Weavers' Village", "Looms where linen and soft cotton are woven by hand.", "Beautiful, useful things."], ["The Red Cow Pastures", "Where Rohini's red cow grazes. Milk, warmth and care flow from here.", "Mothering and care."], ["Brahma's Seed Fields", "Rich fields where every seed in the world was first sown.", "Creating something new."], ["The Painted Lake", "A lake that reflects the colour of every flower around it.", "Art and inspiration."], ["The Berry Terraces", "Berries picked together in summer and baked into pies.", "Sharing."], ["The Lovers' Bower", "The jasmine bower where the Moon met Rohini, the wife he loved most.", "Being someone's favourite."], ["The Plum Orchards", "Dusky orchards of sugar plums and bedtime stories.", "Dreams and nostalgia."], ["The Rose Market", "Roses, rosewater and rose-sugar sweets, where beauty is bought and sold.", "What beauty is worth."], ["The Silk Looms", "Silk so fine it passes through a ring. Each length takes a season.", "The cost of luxury."], ["The Mirror Pond", "A pond that shows you as you wish you looked.", "Vanity and self-image."], ["The Evening Pastures", "Herds walking home at dusk, lamps lit in every window.", "Coming home."], ["The Edge of the Wood", "Where the open fields meet a dark, fragrant wood.", "Curiosity calling."], ["The Silver Fern Path", "Silver ferns that glow in moonlight and lead deeper into the glades.", "Following a feeling."], ["The Glade of the Seeking Deer", "Golden deer drink beside Venus's moon-flower garden. Across the sea, a lighthouse watches.", "Venus and Saturn: beauty tested by time, and the Soma perfume."], ["The Nectar Springs", "Where Soma's nectar rises from the ground on moonlit nights.", "The search for the perfect thing."], ["The Hunter's Lookout", "Hunters watch for the golden deer. The chase never quite ends.", "Chasing, or letting it come to you."], ["The Whispering Copse", "Birch leaves that seem to whisper words.", "Rumours and secrets."], ["The Bridge to the Twins", "A carved bridge looking toward the twin cities of Gemini.", "Leaving for new conversations."]],
+ regions:[{n:'Hearth country · Krittika',c:'#a86f2a',h:'#e8cf8f',deco:'hive'},{n:'Land of plenty · Rohini',c:'#4f6b30',h:'#b9cf8e',deco:'tree'},{n:'Moonlit glades · Mrigashira',c:'#3e4c6e',h:'#9fb0cc',deco:'flower'}],
+ REG:i=>i<10?0:i<23?1:i==23?1.5:2,
+ route:[[90,720],[230,780],[370,710],[300,580],[170,500],[250,370],[410,330],[520,430],[640,520],[790,480],[770,340],[640,250],[720,130],[880,110],[990,210],[950,350],[1040,450],[1130,400],[1150,280],[1250,210],[1330,150]],
+ titles:[[110,870,'HEARTH COUNTRY','#7a4d14'],[560,640,'LAND OF PLENTY','#3c5524'],[960,590,'MOONLIT GLADES','#2e3a58']],
+ extra:(pts,S)=>{S.push('<path d="M1400 520 C 1330 560 1300 660 1240 720 S 1160 860 1120 900 L 1400 900 Z" fill="#5a7a9a" opacity=".85"/><path d="M1400 560 C 1340 600 1310 690 1260 740" fill="none" stroke="#a8c4dc" stroke-width="2" stroke-dasharray="6 10"/>');
+  const L=[1330,790];S.push(`<g><rect x="${L[0]-9}" y="${L[1]-46}" width="18" height="46" fill="#efe2c6" stroke="#3a2416"/><rect x="${L[0]-9}" y="${L[1]-34}" width="18" height="8" fill="#9e2b1f"/><polygon points="${L[0]-12},${L[1]-46} ${L[0]+12},${L[1]-46} ${L[0]},${L[1]-60}" fill="#3a2416"/><circle cx="${L[0]}" cy="${L[1]-50}" r="5" fill="#f2d27a"/></g>`);
+  const g=pts[25];S.push(`<polygon points="${L[0]},${L[1]-50} ${g[0]-55},${g[1]-30} ${g[0]+45},${g[1]+40}" fill="#e3e8ee" opacity=".5"/>`);
+  S.push(`<text x="1385" y="885" text-anchor="end" class="cs" fill="#e8eef4">Saturn's light from Pisces</text>`);
+  const lk=pts[15];S.push(`<ellipse cx="${lk[0]+40}" cy="${lk[1]+60}" rx="70" ry="30" fill="#7f9cc4" opacity=".75"/>`);
+  S.push('<text x="1385" y="120" text-anchor="end" class="cs" fill="#5a4a7a">to Gemini →</text><text x="20" y="640" class="cs" fill="#7d2318">← from Aries</text>')}}
+];
+let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+const DECO={grass:(x,y)=>`<path d="M${x} ${y} l-3 -9 M${x} ${y} l0 -11 M${x} ${y} l3 -9" stroke="#6d7a33" stroke-width="1.3" fill="none"/>`,
+ mtn:(x,y)=>{const s=10+rnd()*12;return `<path d="M${x-s} ${y} L${x} ${y-s*1.3} L${x+s} ${y} Z" fill="#b4573b" stroke="#5a2a18" stroke-width="1.2"/>`},
+ ember:(x,y)=>`<circle cx="${x}" cy="${y}" r="${1.5+rnd()*2.5}" fill="${rnd()<.5?'#e0703a':'#f2b24a'}"/>`,
+ hive:(x,y)=>`<path d="M${x-8} ${y} q8 -18 16 0 z" fill="#d9a441" stroke="#7a4d14" stroke-width="1"/>`,
+ tree:(x,y)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-10}" stroke="#5a3a22" stroke-width="2"/><circle cx="${x}" cy="${y-16}" r="${7+rnd()*4}" fill="${rnd()<.3?'#c9a43a':'#6d8f3c'}"/>`,
+ flower:(x,y)=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#f4f1ea"/><circle cx="${x+5}" cy="${y-3}" r="1.8" fill="#dfe6f2"/><path d="M${x-6} ${y+4} q3 -8 6 0" stroke="#6a7f6a" fill="none"/>`};
+function build(wi){
+ const W=WORLDS[wi],P=W.P,REG=W.REG,RG=i=>Math.floor(REG(i)),RC=W.regions,isOpen=i=>SHOWALL||W.rev.has(i);
+ const route=W.route,seg=[];let L=0;for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([a,b,L,l]);L+=l}
+ const at=t=>{const d=t*L;for(const[a,b,s,l]of seg){if(d<=s+l){const u=(d-s)/l;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}}return route[route.length-1]};
+ const pts=P.map((_,i)=>at(i/29));const S=[];
+ S.push(`<defs><filter id="ab${wi}"><feGaussianBlur stdDeviation="28"/></filter><filter id="fog${wi}"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1400" height="900" fill="#efe2c6"/>`);
+ S.push(`<g filter="url(#ab${wi})" opacity=".55">`);pts.forEach((p,i)=>{const r=REG(i);(r%1?[RC[Math.floor(r)].h,RC[Math.ceil(r)].h]:[RC[r].h]).forEach(c=>S.push(`<circle cx="${p[0]}" cy="${p[1]}" r="120" fill="${c}"/>`))});S.push('</g>');
+ pts.forEach((p,i)=>{const d=DECO[RC[RG(i)].deco];for(let k=0;k<5;k++){const x=p[0]+(rnd()-.5)*190,y=p[1]+(rnd()-.5)*170;if(Math.hypot(x-p[0],y-p[1])<38)continue;S.push(d(x,y))}});
+ W.extra(pts,S);
+ S.push(`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#5a3a22" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`);
+ S.push(`<g filter="url(#fog${wi})">`);pts.forEach((p,i)=>{if(!isOpen(i))S.push(`<circle cx="${p[0]}" cy="${p[1]}" r="95" fill="#d6c49c" opacity=".95"/>`)});S.push('</g>');
+ W.titles.forEach(([x,y,t,c])=>S.push(`<text x="${x}" y="${y}" class="rt" fill="${c}">${t}</text>`));
+ S.push(`<g transform="translate(980,30)"><rect width="390" height="92" rx="6" fill="#f6ecd6" stroke="#5a3a22" stroke-width="2"/><text x="195" y="46" text-anchor="middle" class="ct">${W.title}</text><text x="195" y="74" text-anchor="middle" class="cs">${W.sub}</text></g>`);
+ const boxes=pts.map(p=>[p[0]-16,p[1]-16,p[0]+16,p[1]+16]);boxes.push([980,30,1370,122]);
+ const hit=b=>boxes.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3]));
+ const cand=[[0,-21,'middle'],[0,31,'middle'],[19,5,'start'],[-19,5,'end'],[0,-38,'middle'],[0,48,'middle'],[19,-14,'start'],[-19,-14,'end'],[19,24,'start'],[-19,24,'end']];
+ pts.forEach((p,i)=>{if(!isOpen(i)){S.push(`<g class="mk fogged" data-i="${i}" tabindex="0" role="button" aria-label="Undiscovered place ${i+1}"><circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#bfa97c" stroke="#efe2c6" stroke-width="2"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" class="mn">?</text></g>`);return}
+  const r=RG(i),name=P[i][0],w=name.length*7.4;let pk=null;
+  for(const[dx,dy,a]of cand){const x=p[0]+dx,y=p[1]+dy,x0=a=='middle'?x-w/2:a=='start'?x:x-w,b=[x0-2,y-13,x0+w+2,y+4];if(b[0]<8||b[2]>1392||b[1]<8||b[3]>892||hit(b))continue;pk=[x,y,a,b];break}
+  if(!pk){pk=[p[0],p[1]-21,'middle',[p[0]-w/2,p[1]-34,p[0]+w/2,p[1]-17]]}boxes.push(pk[3]);
+  S.push(`<g class="mk" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}. ${name}"><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="none" stroke="#b8862e" stroke-width="2" stroke-dasharray="3 3"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="13" fill="${RC[r].c}" stroke="#f6ecd6" stroke-width="2"/><text x="${p[0]}" y="${p[1]+4.5}" text-anchor="middle" class="mn">${i+1}</text><text x="${pk[0]}" y="${pk[1]}" text-anchor="${pk[2]}" class="ml">${name}</text></g>`)});
+ const svg=document.getElementById('mapSvg'+wi),panel=document.getElementById('mapPanel'+wi);svg.innerHTML=S.join('');
+ let products=null,cur=null;
+ fetch('/collections/'+W.col+'/products.json?limit=250').then(r=>r.json()).then(d=>{products=d.products||[];if(cur!=null)show(cur)}).catch(()=>{products=[]});
+ function show(i){cur=i;svg.querySelectorAll('.mk').forEach(g=>g.classList.toggle('sel',+g.dataset.i===i));
+  const where=`${i}° to ${i+1}° ${W.name}`;
+  if(!isOpen(i)){panel.innerHTML=`<span class="tag" style="background:#8a7a5a">Undiscovered</span><h3>${i+1} · ???</h3><div class="where">${where}</div><p>This place is still covered in cloud. It will be revealed when a planet travels here and its story is told.</p><p class="seed">Join Sky alerts to hear when it opens.</p>`;return}
+  const[n,d,s]=P[i],r=RG(i),tag=W.tag+(i+1);let shop='<p class="muted">Loading the objects of this place…</p>';
+  if(products){const ps=products.filter(p=>(p.tags||[]).map(x=>String(x).toLowerCase()).includes(tag));
+   shop=ps.length?'<div class="mini-grid">'+ps.map(p=>`<a class="mini" href="/products/${p.handle}">${p.images&&p.images[0]?`<img src="${p.images[0].src}" alt="" loading="lazy">`:'<div class="ph"></div>'}<span>${p.title}</span><b>${CUR}${p.variants&&p.variants[0]?p.variants[0].price:''}</b></a>`).join('')+'</div>':'<p class="muted">The objects of this place are being made. Join Sky alerts to hear when they arrive.</p>'}
+  panel.innerHTML=`<span class="tag" style="background:${RC[r].c}">${RC[r].n}</span><h3>${i+1} · ${n}</h3><div class="where">${where}</div><p>${d}</p><p class="seed"><b>Story:</b> ${s}</p><h4>Objects from this place</h4>${shop}`}
+ svg.querySelectorAll('.mk').forEach(g=>{g.addEventListener('click',()=>show(+g.dataset.i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+g.dataset.i)}})});
+ const open=[...Array(30).keys()].filter(isOpen);show(open.length?open[open.length-1]:0);
+}
+WORLDS.forEach((_,wi)=>build(wi));
+const tabs=[...document.querySelectorAll('.atlas-tab')],slides=[...document.querySelectorAll('.atlas-slide')];let Wc=0;
+function go(w){Wc=(w+12)%12;tabs.forEach((t,k)=>{t.classList.toggle('on',k===Wc);t.setAttribute('aria-selected',k===Wc)});slides.forEach(sl=>sl.classList.toggle('on',+sl.dataset.w===Wc));tabs[Wc].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});if(window.hueSetWorld)window.hueSetWorld(Wc)}
+window.hueGo=go;
+tabs.forEach(t=>t.addEventListener('click',()=>go(+t.dataset.w)));document.querySelectorAll('.atlas-arrow').forEach(b=>b.addEventListener('click',()=>go(Wc+ +b.dataset.dir)));
+})();
+</script>
+{% schema %}{"name":"Atlas of worlds","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The atlas"},
+{"type":"text","id":"heading","label":"Heading","default":"Find your place on the map"},
+{"type":"textarea","id":"lede","label":"Intro","default":"Choose a world, then a place. Revealed places hold a story and the objects made there. The rest are still under cloud, and open as new stories are told."},
+{"type":"header","content":"Aries"},
+{"type":"collection","id":"collection","label":"Aries collection"},
+{"type":"text","id":"revealed","label":"Revealed Aries places","info":"Degrees with a story, separated by commas. Tag products aries-25 etc.","default":"1,25"},
+{"type":"header","content":"Taurus"},
+{"type":"collection","id":"collection_taurus","label":"Taurus collection"},
+{"type":"text","id":"revealed_taurus","label":"Revealed Taurus places","info":"Tag products taurus-26 etc.","default":"26"},
+{"type":"checkbox","id":"reveal_all","label":"Reveal all places (for working)","default":false}],
+"presets":[{"name":"Atlas of worlds"}]}{% endschema %}

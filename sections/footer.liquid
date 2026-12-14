@@ -1,0 +1,14 @@
+<footer class="ftr">
+<div class="ftr-in">
+<div>{% render 'wordmark' %}<p class="ftr-line">Candles, perfumes, skincare and journals, made by hand in Sydney for every season of the sky.</p></div>
+<div class="ftr-alerts">
+<h3>Sky alerts</h3>
+<p>Hear when the sky moves and a new place is revealed, and get first access to the objects made there.</p>
+{% form 'customer' %}<input type="hidden" name="contact[tags]" value="sky-alerts">
+{% if form.posted_successfully? %}<p class="ok">You are on the map.</p>{% else %}
+<div class="ftr-form"><input type="email" name="contact[email]" placeholder="Your email" aria-label="Email" required><button type="submit">Join</button></div>{% endif %}{% endform %}
+</div>
+</div>
+<p class="ftr-copy">© {{ 'now' | date: '%Y' }} {{ shop.name }} · Every journey begins at 0° 0′ 0″</p>
+</footer>
+{% schema %}{"name":"Footer","settings":[]}{% endschema %}

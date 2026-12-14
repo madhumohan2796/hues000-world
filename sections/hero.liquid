@@ -1,0 +1,30 @@
+<section class="hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<svg class="hero-ring" viewBox="-500 -500 1000 1000" aria-hidden="true">
+<circle r="470" fill="none" stroke="#b8862e" stroke-opacity=".35"/>
+<circle r="400" fill="none" stroke="#b8862e" stroke-opacity=".25"/>
+{%- for i in (0..359) -%}{%- assign m = i | modulo: 30 -%}{%- assign f = i | modulo: 5 -%}
+<line x1="0" y1="-470" x2="0" y2="{% if m == 0 %}-400{% elsif f == 0 %}-450{% else %}-460{% endif %}" stroke="#b8862e" stroke-opacity="{% if m == 0 %}.9{% else %}.45{% endif %}" stroke-width="{% if i == 0 %}3{% else %}1{% endif %}" transform="rotate({{ i }})"/>
+{%- endfor -%}
+<circle class="ring-dot" cx="0" cy="-470" r="9"/>
+</svg>
+<div class="hero-in">
+<p class="eyebrow">{{ section.settings.eyebrow }}</p>
+<h1 class="hero-mark">{% render 'wordmark' %}</h1>
+<p class="hero-tag">{{ section.settings.tagline }}</p>
+<p class="hero-sub">{{ section.settings.sub }}</p>
+<div class="hero-cta"><a class="btn" href="{{ routes.all_products_collection_url }}">{{ section.settings.cta1 }}</a><a class="btn ghost" href="#atlas">{{ section.settings.cta2 }}</a></div>
+<nav class="hero-cats" aria-label="Shop by object">{%- for i in (1..4) -%}{%- assign lk = 'cat' | append: i -%}{%- assign lu = 'cat' | append: i | append: '_q' -%}{%- if section.settings[lk] != blank -%}<a href="{{ routes.search_url }}?q={{ section.settings[lu] | url_encode }}&type=product">{{ section.settings[lk] }}</a>{%- endif -%}{%- endfor -%}</nav>
+</div>
+</section>
+{% schema %}{"name":"Hero","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Handmade in Sydney"},
+{"type":"text","id":"tagline","label":"Tagline","default":"Objects for every season of the sky."},
+{"type":"textarea","id":"sub","label":"Sub text","default":"Candles, perfumes, skincare and journals, each made by hand for a place in the twelve worlds of the zodiac. Find the one made for the season you are in."},
+{"type":"text","id":"cta1","label":"Button 1","default":"Shop the objects"},
+{"type":"text","id":"cta2","label":"Button 2","default":"Explore the atlas"},
+{"type":"text","id":"cat1","label":"Category 1","default":"Candles"},{"type":"text","id":"cat1_q","label":"Category 1 search","default":"candle"},
+{"type":"text","id":"cat2","label":"Category 2","default":"Perfume"},{"type":"text","id":"cat2_q","label":"Category 2 search","default":"perfume"},
+{"type":"text","id":"cat3","label":"Category 3","default":"Skincare"},{"type":"text","id":"cat3_q","label":"Category 3 search","default":"skincare"},
+{"type":"text","id":"cat4","label":"Category 4","default":"Journals"},{"type":"text","id":"cat4_q","label":"Category 4 search","default":"journal"}],
+"presets":[{"name":"Hero"}]}{% endschema %}

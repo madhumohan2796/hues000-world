@@ -1,0 +1,13 @@
+<header class="hdr">
+<div class="hdr-in">
+<a href="{{ routes.root_url }}" class="hdr-logo" aria-label="{{ shop.name }}">{% render 'wordmark' %}</a>
+<nav class="hdr-nav" aria-label="Main">
+<a href="{{ routes.all_products_collection_url }}">Shop</a>
+<a href="{{ routes.root_url }}#atlas">The Atlas</a>
+<a href="{{ routes.root_url }}#series">Stories</a>
+<a href="{{ routes.search_url }}">Search</a>
+<a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+</nav>
+</div>
+</header>
+{% schema %}{"name":"Header","settings":[]}{% endschema %}

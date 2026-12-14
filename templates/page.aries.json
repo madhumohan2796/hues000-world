@@ -1,0 +1,21 @@
+{
+ "sections": {
+  "main": {
+   "type": "aries-map",
+   "settings": {}
+  },
+  "story": {
+   "type": "story",
+   "settings": {}
+  },
+  "series": {
+   "type": "micro-series",
+   "settings": {}
+  }
+ },
+ "order": [
+  "main",
+  "series",
+  "story"
+ ]
+}

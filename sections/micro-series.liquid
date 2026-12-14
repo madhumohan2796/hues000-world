@@ -1,0 +1,38 @@
+<section class="series" id="series">
+<div class="sec-head"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2><p class="lede">{{ section.settings.lede }}</p></div>
+<div class="ep-grid">
+{%- for block in section.blocks -%}
+<article class="ep" {{ block.shopify_attributes }}>
+<div class="ep-media">
+{%- if block.settings.video != blank -%}{{ block.settings.video | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '900x' }}
+{%- elsif block.settings.video_url != blank -%}<a href="{{ block.settings.video_url }}" target="_blank" rel="noopener" class="ep-play">{% if block.settings.image %}<img src="{{ block.settings.image | image_url: width: 900 }}" alt="" loading="lazy">{% endif %}<span class="ep-btn">▶ Watch</span></a>
+{%- elsif block.settings.image -%}<img src="{{ block.settings.image | image_url: width: 900 }}" alt="" loading="lazy">
+{%- else -%}<div class="ep-ph"><span>{{ block.settings.coord }}</span></div>{%- endif -%}
+</div>
+<div class="ep-body">
+<p class="ep-no">Episode {{ block.settings.number }}{% if block.settings.status != blank %} · <span class="ep-status">{{ block.settings.status }}</span>{% endif %}</p>
+<h3>{{ block.settings.title }}</h3>
+<p class="ep-coord">{{ block.settings.coord }}</p>
+<div class="ep-syn">{{ block.settings.synopsis }}</div>
+{%- if block.settings.link != blank -%}<a class="ep-link" href="{{ block.settings.link }}">Objects from this place →</a>{%- endif -%}
+</div>
+</article>
+{%- else -%}<p class="muted center">Add episodes in the theme editor.</p>
+{%- endfor -%}
+</div>
+</section>
+{% schema %}{"name":"Micro series","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The micro series"},
+{"type":"text","id":"heading","label":"Heading","default":"Stories from the sky"},
+{"type":"textarea","id":"lede","label":"Intro","default":"Short animated tales that follow the real movement of the planets. When a planet reaches a new place, its story is told here and its objects are made."}],
+"blocks":[{"type":"episode","name":"Episode","settings":[
+{"type":"text","id":"number","label":"Episode number","default":"1"},
+{"type":"text","id":"title","label":"Title","default":"The Ford of Burdens"},
+{"type":"text","id":"coord","label":"Coordinates","default":"Aries · 25° · Mars · Saturn"},
+{"type":"text","id":"status","label":"Status","default":"Coming soon"},
+{"type":"richtext","id":"synopsis","label":"Synopsis","default":"<p>Mars races to the Great Forge. Saturn will not move from the riverbank. Between them, a clay vessel holding the last ember.</p>"},
+{"type":"video","id":"video","label":"Video (uploaded to Shopify)"},
+{"type":"video_url","id":"video_url","label":"Or YouTube / Vimeo link","accept":["youtube","vimeo"]},
+{"type":"image_picker","id":"image","label":"Cover image"},
+{"type":"url","id":"link","label":"Link to objects"}]}],
+"presets":[{"name":"Micro series","blocks":[{"type":"episode"}]}]}{% endschema %}
